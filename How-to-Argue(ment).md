@@ -14,3 +14,5 @@ What do they communicate?
 | unique_ptr<(const) T>  | by-unique-ptr       | _Transfer ownership_ of an object. Callee controls the lifetime.
 | shared_ptr<T>          | by-shared-ptr       | _Share ownership_ of an object. Callee expands the lifetime.
 | const shared_ptr<T>&   | by-const-shptr-ref  | _Optionally share ownership_ of an object. Callee maybe expands lifetime.
+| unique_ptr<(const) T>& | by-unique-ptr-ref   | _Reseat_ an object whose ownership is otherwise not shared.
+| shared_ptr<(const) T>& | by-shared-shptr-ref | _Reseat_ an object with shared ownership.
