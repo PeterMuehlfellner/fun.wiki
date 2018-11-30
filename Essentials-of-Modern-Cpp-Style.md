@@ -73,7 +73,8 @@ This doesn't work well for types that cannot be moved and/or are expensive to co
   1. All cases: _pass by const reference_
 4. Input & retain copy:
   1. Cheap to copy: _pass by value_
-  2. Cheap/Moderate cost to move: _pass by const reference_ + (advanced) _rvalue reference overload_ (to allow move)
+  2. Cheap/Moderate cost to move: _pass by const reference_ 
+                                  + (advanced) _rvalue reference overload_ (to allow move)
   3. Expensive to move: _pass by const reference_
 5. Input & steal (move from):
   1. All cases: _pass by rvalue reference_
