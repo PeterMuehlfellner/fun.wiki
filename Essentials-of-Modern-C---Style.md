@@ -30,3 +30,12 @@ void cause_nasty_bug() {
 This is a reentrancy problem. `innocent_function` might try to dereference an invalid pointer, if it was released in `modify_global_ptr`.
 
 # Use `auto` for all the things
+
+`auto` tracks the type that something already has. To pin the type, cast/initialize on the right hand side.
+
+Use literal suffixes (C++14). Some examples:
+
+```cpp
+auto a_string = "asdf"s
+auto a_chrono_nanoseconds = 437ns;
+```
