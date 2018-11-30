@@ -63,6 +63,7 @@ This doesn't work well for types that cannot be moved and/or are expensive to co
 
 # Arguments & Move Semantics
 
+```
 1. Output:
   1. Cheap to copy, Cheap/Moderate cost to move: _return by value_
   2. Expensive to move: _return by reference_
@@ -76,6 +77,7 @@ This doesn't work well for types that cannot be moved and/or are expensive to co
   3. Expensive to move: _pass by const reference_
 5. Input & steal (move from):
   1. All cases: _pass by rvalue reference_
+```
 
 4.2 (advanced) has the downside that a combinatorial number of overloads have to be created, for functions with multiple arguments.
 
