@@ -63,6 +63,8 @@ This doesn't work well for types that cannot be moved and/or are expensive to co
 
 # Arguments & Move Semantics
 
+Make decisions about argument types according to the following scheme. First level is the semantics of the argument (input vs. output), second level is whether the object is expensive to move or copy.
+
 ```
 1. Output:
   1. Cheap to copy, Cheap/Moderate cost to move: _return by value_
