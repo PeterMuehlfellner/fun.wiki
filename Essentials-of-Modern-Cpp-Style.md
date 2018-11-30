@@ -8,8 +8,6 @@ Use raw pointers and references if ownership doesn't play a role.
 
 Only use smart pointers to express ownership. Use `std::unique_ptr` by default, if you don't know what a caller will do. Use `std::shared_ptr` if you expect shared ownership.
 
-See also How to Argue(ment), which essentially repeats the contents of this section of the talk.
-
 Avoid this nasty bug:
 
 ```cpp
@@ -62,3 +60,25 @@ auto x = x{...};
 ```
 
 This doesn't work well for types that cannot be moved and/or are expensive to copy (mutex, atomic, ...).
+
+# Arguments & Move Semantics
+
+1. Output:
+  1. Cheap to copy, Cheap/Moderate cost to move: _return by value_
+  2. Expensive to move: _return by reference_
+2. Output / Input:
+  1. All cases: _pass and return by reference_
+3. Input:
+  1. All cases: _pass by const reference_
+4. Input & retain copy:
+  1. Cheap to copy: _pass by value_
+  2. Cheap/Moderate cost to move: _pass by const reference_ + (advanced) _rvalue reference overload_ (to allow move)
+  3. Expensive to move: _pass by const reference_
+5. Input & steal (move from):
+  1. All cases: _pass by rvalue reference_
+
+4.2 (advanced) has the downside that a combinatorial number of overloads have to be created, for functions with multiple arguments.
+
+Use _pass by value followed by move_ only, possibly, in constructors. Otherwise it might have surprisingly bad performance, especially for objects with a capacity behind them.
+
+Perfect forwarding essentially auto-generates 4.2 (advanced). However, perfect forwarding is _hard_. Also, everything needs to be done as a template (in headers).
