@@ -35,3 +35,7 @@ Conversions happen implicitly (preferred), or via `duration_cast`. Duration cast
 Foating point type can also be used for duration representation. For them, no duration cast is needed. There are no truncation errors, only rounding errors.
 
 For streaming durations to a file (or if you have to absolutely do it), you can use the `.count()` member function to access the value of the underlying representation.
+
+# Time Points
+
+# Clocks
