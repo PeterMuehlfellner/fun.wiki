@@ -9,9 +9,9 @@ https://code.visualstudio.com/docs/setup/setup-overview
 
 # Setting up Cpp
 
-The official guide from Microsoft (https://code.visualstudio.com/docs/languages/cpp) interestingly doesn't mention MSVC, everything is done for g++ (MinGW).
+## Building via MinGW
 
-## Getting something to work with MinGW
+The official guide from Microsoft (https://code.visualstudio.com/docs/languages/cpp) interestingly doesn't mention MSVC, everything is done for g++ (MinGW).
 
 Download from  from Sourceforge (https://sourceforge.net/projects/mingw-w64/) and install x86_64 (what does the 'Exceptions' config option mean?). Add `bin` and `msys/bin` folder to `PATH`.
 
@@ -25,17 +25,9 @@ Build via `Ctrl-Shift-B`. Run from command line. Pitfalls:
 
 Debug via `Ctrl-Shift-D`. Configure the path to `gdb.exe`
 
-```cpp
-{
-    "configurations": [
-        {
-            "name": "Win32",
-            "includePath": ["${workspaceFolder}/**"],
-            "defines": ["_DEBUG", "UNICODE", "_UNICODE"],
-            "intelliSenseMode": "msvc-x64"
-        }
-    ],
-    "version": 4
-}
-```
+## Building via MSVC
+
+A standalone version of the Visual Studio compiler tools can be installed via "Visual Studio Build Tools":
+https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2017
+
 
