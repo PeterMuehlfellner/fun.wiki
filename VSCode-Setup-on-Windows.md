@@ -1,3 +1,5 @@
+This page contains notes about setting up a C++ build environment on Windows, with VSCode as the primary IDE.
+
 Goals:
 - [X] Set up VSCode.
 - [ ] Configure via CMake.
