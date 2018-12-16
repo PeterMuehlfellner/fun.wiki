@@ -1,8 +1,9 @@
 Goals:
-* Set up VSCode.
-* Build via CMake + MSVC.
-* Code completion for C++, including std headers.
-* Configure a hello world project.
+[] Set up VSCode.
+[] Configure via CMake.
+[] Build via MSVC.
+[] Code completion for C++, including std headers.
+[] Configure a hello world project.
 
 Resources:
 https://code.visualstudio.com/docs/setup/setup-overview
