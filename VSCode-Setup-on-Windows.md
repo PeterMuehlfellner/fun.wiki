@@ -1,14 +1,13 @@
 Goals:
-[] Set up VSCode.
-[] Configure via CMake.
-[] Build via MSVC.
-[] Code completion for C++, including std headers.
-[] Configure a hello world project.
+- [X] Set up VSCode.
+- [ ] Configure via CMake.
+- [ ] Build via MSVC.
+- [ ] Configure a hello world project.
+- [X] Code completion for C++, including std headers.
 
-Resources:
-https://code.visualstudio.com/docs/setup/setup-overview
+Basic instructions for VSCode: https://code.visualstudio.com/docs/setup/setup-overview
 
-# Setting up Cpp
+# C++ Setup
 
 ## Building via MinGW
 
@@ -35,4 +34,8 @@ Installation notes:
 * Add the location of `msbuild.exe` to `PATH`.
 * Do I need a `"compilerPath"` option in the `c_cpp_properties.json`?
 
+## Code Completion
 
+Just install the 'C++ Intellisense' extension ´. This just works!
+
+# CMake
