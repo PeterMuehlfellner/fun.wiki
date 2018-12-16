@@ -34,6 +34,28 @@ Installation notes:
 * Add the location of `msbuild.exe` to `PATH`.
 * Do I need a `"compilerPath"` option in the `c_cpp_properties.json`?
 
+Add a build task (where do I get the default from?):
+
+```json
+{
+    "label": "build  msvc",
+    "type": "shell",
+    "command": "msbuild",
+    "args": [
+        "/property:GenerateFullPaths=true",
+        "/t:build"
+    ],
+    "group": {
+        "kind": "build",
+        "isDefault": true
+    },
+    "presentation": {
+        "reveal": "silent"
+    },
+    "problemMatcher": "$msCompile"
+}
+```
+
 ## Code Completion
 
 Just install the 'C++ Intellisense' extension ´. This just works!
