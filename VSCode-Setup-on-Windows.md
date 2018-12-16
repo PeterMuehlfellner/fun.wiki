@@ -29,6 +29,7 @@ Pitfalls:
 
 There are apparently no instructions for this on the official page. See also:
 https://github.com/Microsoft/vscode-cpptools/issues/1839
+https://blogs.msdn.microsoft.com/vcblog/2016/10/24/building-your-c-application-with-visual-studio-code/#Taskforbuilding
 
 A standalone version of the Visual Studio compiler tools can be installed via the _Visual Studio Build Tools_ (https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2017, scroll down).
 
