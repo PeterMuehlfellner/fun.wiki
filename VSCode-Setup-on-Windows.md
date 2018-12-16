@@ -33,22 +33,23 @@ https://github.com/Microsoft/vscode-cpptools/issues/1839
 A standalone version of the Visual Studio compiler tools can be installed via the _Visual Studio Build Tools_ (https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2017, scroll down).
 
 Installation notes:
-* Run the installer, make sure to only pick the build tools (not full Visual Studio). 
-** Windows 10 SDK (newest).
-** Visual C++ Tools for CMake.
-** Core functions (test & build tools, not the exact name).
-** Windows 8.1 SDK and UCRT SDK.
-** C++-/CLI Support.
-* Add the location of `cl.exe` to `PATH`: 
-* Add the location of `msbuild.exe` to `PATH`.
-
-Do I need a `"compilerPath"` option in the `c_cpp_properties.json`?
+* Run the installer, make sure to only pick the build tools (not full Visual Studio). Install the following optional components:
+  * Windows 10 SDK (newest).
+  * Visual C++ Tools for CMake.
+  * Core functions (test & build tools, not the exact name).
+  * Windows 8.1 SDK and UCRT SDK.
+  * C++-/CLI Support.
+* Add the following locations to `PATH`, starting at the `VisualStudio` installation path:
+  * `MSBuild\15.0\Bin` this contains `msbuild.exe`.
+  * `VC\Tools\MSVC\14.16.27023\bin\Hostx64\x64` this contains `cl.exe`.
 
 Configure ``c_cpp_configuration.json:
 
 ```json
 
 ```
+
+Do I need a `"compilerPath"` option in the `c_cpp_properties.json`?
 
 If you have multiple configurations, e.g. MSVC in addition to MinGW, you can pick the active configuration via `Ctrl-Shift-P` -> `C/Cpp: Select a configuration...`.
 
