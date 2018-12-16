@@ -27,7 +27,11 @@ Debug via `Ctrl-Shift-D`. Configure the path to `gdb.exe`
 
 ## Building via MSVC
 
-A standalone version of the Visual Studio compiler tools can be installed via "Visual Studio Build Tools":
-https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2017
+A standalone version of the Visual Studio compiler tools can be installed via the _Visual Studio Build Tools_ (https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2017, scroll down).
+
+Installation notes:
+* Run the installer, make sure to only pick the build tools (not full on Visual Studio). 
+* Add the location of `msbuild.exe` to `PATH`.
+* Do I need a `"compilerPath"` option in the `c_cpp_properties.json`?
 
 
