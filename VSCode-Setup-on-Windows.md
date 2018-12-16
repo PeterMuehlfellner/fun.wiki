@@ -27,6 +27,9 @@ Pitfalls:
 
 ## Building via MSVC
 
+There are apparently no instructions for this on the official page. See also:
+https://github.com/Microsoft/vscode-cpptools/issues/1839
+
 A standalone version of the Visual Studio compiler tools can be installed via the _Visual Studio Build Tools_ (https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2017, scroll down).
 
 Installation notes:
@@ -34,16 +37,22 @@ Installation notes:
 * Add the location of `msbuild.exe` to `PATH`.
 * Do I need a `"compilerPath"` option in the `c_cpp_properties.json`?
 
+Configure ``c_cpp_configuration.json:
+
+```json
+```
+
+If you have multiple configurations, e.g. MSVC in addition to MinGW, you can pick the active configuration via `Ctrl-Shift-P` -> `C/Cpp: Select a configuration...`.
+
 Add a build task (where do I get the default from?):
 
 ```json
 {
     "label": "build  msvc",
     "type": "shell",
-    "command": "msbuild",
+    "command": "cl",
     "args": [
-        "/property:GenerateFullPaths=true",
-        "/t:build"
+        "main.cpp"
     ],
     "group": {
         "kind": "build",
@@ -51,8 +60,7 @@ Add a build task (where do I get the default from?):
     },
     "presentation": {
         "reveal": "silent"
-    },
-    "problemMatcher": "$msCompile"
+    }
 }
 ```
 
