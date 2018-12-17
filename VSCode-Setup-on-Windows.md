@@ -44,6 +44,19 @@ Installation notes:
   * `MSBuild\15.0\Bin` this contains `msbuild.exe`.
   * `VC\Tools\MSVC\14.16.27023\bin\Hostx64\x64` this contains `cl.exe`.
 
+One way to get things working is via a `build.bat`:
+
+```bat
+@echo off
+call "D:\work\VisualStudio\VC\Auxiliary\Build\vcvarsall.bat" x64
+set compilerflags=/Od /Zi /EHsc
+set linkerflags=/OUT:vscode-hello.exe
+cl.exe %compilerflags% main.cpp /link %linkerflags%
+```
+
+This works without an additional entry in `c_cpp_configuration.json`, however, it looks like it will not scale.
+
+
 Configure ``c_cpp_configuration.json:
 
 ```json
