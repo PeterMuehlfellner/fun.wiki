@@ -107,7 +107,7 @@ Add a build task (where do I get the default from?):
 
 Now, running this will give an error since there is no `.vsproject` file. Let's try askind CMake to generate one for us.
 
-### CMake via CMake TOols
+### CMake via CMake Tools
 
 Install cmake (https://cmake.org/download/), add to `PATH`. Install the _CMake_ and the _CMake Tools_ extensions. Restart VSCode afterwards. The _CMake Tools_ hides away the details of building via CMake. For my first try, it just worked. However, the extension adds no tasks etc. to the VSCode project, and is therefore somewhat intransparent.
 
