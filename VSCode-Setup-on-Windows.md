@@ -2,11 +2,15 @@ This page contains notes about setting up a C++ build environment on Windows, wi
 
 Goals:
 - [X] Set up VSCode.
-- [ ] Configure via CMake.
-- [ ] Build via MSVC.
-- [ ] Configure a hello world project.
-- [ ] Debug via MSVC tools? (possible?)
+- [X] Configure via CMake (done via CMake Tools).
+- [X] Build via MSVC (done via CMake Tools).
+- [X] Configure a hello world project.
 - [X] Code completion for C++, including std headers.
+
+Future TODOs:
+- [ ] Debug via MSVC tools? (possible?)
+- [ ] CMake withou CMake Tools.
+- [ ] Out-of-source `.vscode` project.
 
 Basic instructions for VSCode: https://code.visualstudio.com/docs/setup/setup-overview
 
@@ -18,7 +22,7 @@ The official guide from Microsoft (https://code.visualstudio.com/docs/languages/
 
 1. Download MinGW from from Sourceforge (https://sourceforge.net/projects/mingw-w64/) and install x86_64 (what does the 'Exceptions' config option mean?). Add `bin` and `msys/bin` folder to `PATH`.
 2. Configure the environment in VSCode: edit `c_cpp_properties.json`: `Ctrl-Shift-P` -> `C/Cpp: Edit configurations`. The official guide has an example config for MinGW.
-3. To build, set up a `task.json`: `Ctrl-Shift-P` -> `Tasks: Configure Tasks`. Again, use the JSON contents from the official guide. You can have multiple build tasks in this file, e.g. for release and debug.
+3. To build, set up a `task.json`: `Ctrl-Shift-P` -> `Tasks: Configure Tasks`. Again, use the JSON contents from the official guide. You can have multiple build tasks in this file, e.g. for release and debug. For more info on the JSON format, see: https://go.microsoft.com/fwlink/?LinkId=733558
 4. Build via `Ctrl-Shift-B`. Run from command line. Debug via `Ctrl-Shift-D` (first configure the path to `gdb.exe`).
 
 Pitfalls:
@@ -59,7 +63,7 @@ cl.exe %compilerflags% main.cpp /link %linkerflags%
 
 This works without an additional entry in `c_cpp_configuration.json`, however, it looks like it will not scale.
 
-### MSBuild + CMake
+### MSBuild
 
 Configure `c_cpp_configuration.json`, add this entry:
 
@@ -92,7 +96,6 @@ Add a build task (where do I get the default from?):
     "type": "shell",
     "command": "msbuild",
     "args": [
-        // Ask msbuild to generate full paths for file names.
         "/property:GenerateFullPaths=true"
     ],
     "group": {
@@ -104,18 +107,29 @@ Add a build task (where do I get the default from?):
 
 Now, running this will give an error since there is no `.vsproject` file. Let's try askind CMake to generate one for us.
 
-Install the _CMake_ and the _CMake Tools_ extensions.
+### CMake via CMake TOols
 
-Create a CMakeLists.txt:
+Install cmake (https://cmake.org/download/), add to `PATH`. Install the _CMake_ and the _CMake Tools_ extensions. Restart VSCode afterwards. The _CMake Tools_ hides away the details of building via CMake. For my first try, it just worked. However, the extension adds no tasks etc. to the VSCode project, and is therefore somewhat intransparent.
+
+The CMake Tools extension helps you with setting up a CMake file. Call `Ctrl-Shift-P` -> `cmake: Quick Start`. See: https://vector-of-bool.github.io/docs/vscode-cmake-tools/getting_started.html#gs-configuring
+
+The extension will create a `CMakeLists.txt` like this, for you:
 
 ```cmake
-cmake_minimum_required(VERSION 3.0)
-project(vscode-hello)
-set(SOURCE main.cpp)
-add_executable(${PROJECT_NAME} ${SOURCE})
+cmake_minimum_required(VERSION 3.0.0)
+project(vscode-hello VERSION 0.1.0)
+
+include(CTest)
+enable_testing()
+
+add_executable(vscode-hello main.cpp)
+
+set(CPACK_PROJECT_NAME ${PROJECT_NAME})
+set(CPACK_PROJECT_VERSION ${PROJECT_VERSION})
+include(CPack)
 ```
 
-Add a CMake task:
+The extension will also ask you to configure to build. After it has done so, you can build the project via `Ctrl-Shift-P` -> `cmake: Build`.
 
 
 ## Code Completion
