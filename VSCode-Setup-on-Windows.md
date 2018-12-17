@@ -28,8 +28,9 @@ Pitfalls:
 ## Building via MSVC
 
 There are apparently no instructions for this on the official page. See also:
-https://github.com/Microsoft/vscode-cpptools/issues/1839
-https://blogs.msdn.microsoft.com/vcblog/2016/10/24/building-your-c-application-with-visual-studio-code/#Taskforbuilding
+* https://github.com/Microsoft/vscode-cpptools/issues/1839
+* https://blogs.msdn.microsoft.com/vcblog/2016/10/24/building-your-c-application-with-visual-studio-code/#Taskforbuilding
+* https://medium.com/audelabs/c-development-using-visual-studio-code-cmake-and-lldb-d0f13d38c563
 
 A standalone version of the Visual Studio compiler tools can be installed via the _Visual Studio Build Tools_ (https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2017, scroll down).
 
@@ -46,6 +47,8 @@ Installation notes:
 
 One way to get things working is via a `build.bat`:
 
+### build.bat
+
 ```bat
 @echo off
 call "D:\work\VisualStudio\VC\Auxiliary\Build\vcvarsall.bat" x64
@@ -56,11 +59,25 @@ cl.exe %compilerflags% main.cpp /link %linkerflags%
 
 This works without an additional entry in `c_cpp_configuration.json`, however, it looks like it will not scale.
 
+### MSBuild + CMake
 
-Configure ``c_cpp_configuration.json:
+Configure `c_cpp_configuration.json`, add this entry:
 
 ```json
-
+{
+    "name": "MSVC",
+    "includePath": [
+        "D:\\work\\VisualStudio\\VC\\Tools\\MSVC\\14.16.27023\\include",
+        "${workspaceFolder}/**"
+    ],
+    "defines": [
+        "_DEBUG",
+        "UNICODE",
+        "_UNICODE"
+    ],
+    "intelliSenseMode": "msvc-x64",
+    "cppStandard": "c++17"
+}
 ```
 
 Do I need a `"compilerPath"` option in the `c_cpp_properties.json`?
@@ -71,24 +88,36 @@ Add a build task (where do I get the default from?):
 
 ```json
 {
-    "label": "build  msvc",
+    "label": "build msvc",
     "type": "shell",
-    "command": "cl",
+    "command": "msbuild",
     "args": [
-        "main.cpp"
+        // Ask msbuild to generate full paths for file names.
+        "/property:GenerateFullPaths=true"
     ],
     "group": {
         "kind": "build",
         "isDefault": true
-    },
-    "presentation": {
-        "reveal": "silent"
     }
 }
 ```
 
+Now, running this will give an error since there is no `.vsproject` file. Let's try askind CMake to generate one for us.
+
+Install the _CMake_ and the _CMake Tools_ extensions.
+
+Create a CMakeLists.txt:
+
+```cmake
+cmake_minimum_required(VERSION 3.0)
+project(vscode-hello)
+set(SOURCE main.cpp)
+add_executable(${PROJECT_NAME} ${SOURCE})
+```
+
+Add a CMake task:
+
+
 ## Code Completion
 
 Just install the 'C++ Intellisense' extension ´. This just works!
-
-# CMake
